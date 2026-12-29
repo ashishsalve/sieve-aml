@@ -201,8 +201,8 @@ The source commits on `main` (for example `93ac52c`, India's banned organisation
 
 Two places do not change: the Spring Boot server wires only OFAC SDN, EU, UN and UK from
 `application.yml` (`SieveConfiguration`), and the CLI's `CliContext` holds OFAC SDN alone;
-only `sieve snapshot` reaches every provider. `docs/lists.rst` still describes the first four
-lists and was not updated by the source commits; a pull request that brings it up to date is
+only `sieve snapshot` reaches every provider. The table in `docs/lists.rst` is a copy of
+`SourceCatalog` and `ProviderRegistry.defaults()`; a pull request that brings it up to date is
 welcome.
 
 ## Changing the dashboard

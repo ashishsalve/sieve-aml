@@ -21,6 +21,7 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -206,11 +207,9 @@ public final class PlMswiaProvider implements ListProvider {
                 name.strip(), null, null, null, null, NameType.PRIMARY, null, null);
 
         // Column 4: Listing date (dd.MM.yyyy)
-        List<LocalDate> listingDates = new ArrayList<>();
-        if (cells.size() > 4) {
-            LocalDate listDate = parseDateSafe(cells.get(4));
-            if (listDate != null) listingDates.add(listDate);
-        }
+        LocalDate listingDate = parseDateSafe(cells.get(4));
+        Instant listedDate =
+                listingDate == null ? null : listingDate.atStartOfDay(ZoneOffset.UTC).toInstant();
 
         List<SanctionsProgram> programs = List.of(new SanctionsProgram(
                 "PL MSWiA", null, ListSource.PL_MSWIA));
@@ -220,8 +219,8 @@ public final class PlMswiaProvider implements ListProvider {
         return new SanctionedEntity(
                 "pl-" + id, entityType, ListSource.PL_MSWIA,
                 primaryName, List.of(), List.of(), List.of(),
-                List.of(), List.of(), listingDates, List.of(),
-                null, programs, null, Instant.now());
+                List.of(), List.of(), List.of(), List.of(),
+                null, programs, listedDate, Instant.now());
     }
 
     private static String decodeHtmlEntities(String text) {

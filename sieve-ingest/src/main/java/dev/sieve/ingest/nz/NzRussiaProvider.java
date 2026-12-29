@@ -21,6 +21,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -233,7 +234,10 @@ public final class NzRussiaProvider extends AbstractListProvider {
                 String val = cell.getStringCellValue();
                 yield (val != null && !val.isBlank()) ? val.strip() : null;
             }
-            case NUMERIC -> String.valueOf((long) cell.getNumericCellValue());
+            case NUMERIC ->
+                    DateUtil.isCellDateFormatted(cell)
+                            ? cell.getLocalDateTimeCellValue().toLocalDate().toString()
+                            : String.valueOf((long) cell.getNumericCellValue());
             case BOOLEAN -> String.valueOf(cell.getBooleanCellValue());
             default -> null;
         };

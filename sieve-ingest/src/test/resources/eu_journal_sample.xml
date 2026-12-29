@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Fictional entries in the layout of the EU financial sanctions export (see eu_consolidated_test_sample.xml). -->
+<export xmlns="http://eu.europa.ec/fpi/fsd/export" generationDate="2024-01-15T10:00:00.000+01:00" globalFileId="999999">
+  <sanctionEntity euReferenceNumber="EU.9.100" logicalId="9100">
+    <remark>Fictional person with aliases, two citizenships and a date of birth.</remark>
+    <regulation regulationType="regulation" numberTitle="2022/328 (OJ L49)" programme="RUS" logicalId="1">
+      <publicationUrl>http://example.com/regulation</publicationUrl>
+    </regulation>
+    <subjectType code="person" classificationCode="P"/>
+    <nameAlias firstName="Ivan" middleName="Petrovich" lastName="Primerov" wholeName="Ivan Petrovich Primerov" strong="true" logicalId="11">
+      <regulationSummary regulationType="regulation" numberTitle="2022/328 (OJ L49)"/>
+    </nameAlias>
+    <nameAlias firstName="" middleName="" lastName="" wholeName="Иван Петрович Примеров" nameLanguage="RU" strong="true" logicalId="12"/>
+    <nameAlias firstName="Iwan" middleName="" lastName="Primerow" wholeName="Iwan Primerow" nameLanguage="DE" strong="false" logicalId="13"/>
+    <citizenship countryIso2Code="RU" countryDescription="RUSSIA" logicalId="14"/>
+    <citizenship countryIso2Code="BY" countryDescription="BELARUS" logicalId="15"/>
+    <birthdate circa="false" birthdate="1970-05-20" dayOfMonth="20" monthOfYear="5" year="1970" logicalId="16"/>
+  </sanctionEntity>
+  <sanctionEntity euReferenceNumber="EU.9.200" logicalId="9200">
+    <regulation regulationType="regulation" numberTitle="2023/1214 (OJ L159)" programme="RUS" logicalId="2"/>
+    <regulation regulationType="regulation" numberTitle="2023/1214 (OJ L159)" programme="CRIMEA" logicalId="3"/>
+    <subjectType code="enterprise" classificationCode="E"/>
+    <nameAlias firstName="" middleName="" lastName="" wholeName="Example Trading GmbH" strong="true" logicalId="21"/>
+  </sanctionEntity>
+  <sanctionEntity euReferenceNumber="EU.9.300">
+    <regulation regulationType="regulation" numberTitle="1210/2003 (OJ L169)" programme="IRQ" logicalId="4"/>
+    <subjectType code="person" classificationCode="P"/>
+    <nameAlias firstName="Test" middleName="" lastName="Person" wholeName="Test Person" strong="true" logicalId="31"/>
+    <birthdate circa="true" year="1965" logicalId="32"/>
+  </sanctionEntity>
+</export>

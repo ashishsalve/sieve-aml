@@ -18,9 +18,12 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoField;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Fetches and parses the Belgian FOD/SPF Finance sanctions list.
@@ -37,8 +40,15 @@ public final class BeFodProvider extends AbstractListProvider {
 
     private static final String DEFAULT_URL =
             "https://sifi.minfin.fgov.be/public/api/consolidated-list";
+    /**
+     * Day, month and two-digit year, read as one of the last 100 years. The pattern "dd-MM-yy"
+     * would read every year as 2000 to 2099.
+     */
     private static final DateTimeFormatter BE_DATE_FORMAT =
-            DateTimeFormatter.ofPattern("dd-MM-yy");
+            new DateTimeFormatterBuilder()
+                    .appendPattern("dd-MM-")
+                    .appendValueReduced(ChronoField.YEAR, 2, 2, LocalDate.now().minusYears(99))
+                    .toFormatter(Locale.ROOT);
 
     // CSV column indices (0-based)
     private static final int COL_LASTNAME = 0;

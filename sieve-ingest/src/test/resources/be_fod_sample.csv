@@ -1,0 +1,5 @@
+Lastname;Firstname;Middlename;Wholename;Gender;Birth date;Birth place;Birth country;Function;Number;Remark;Embargos;type;Regulation;Publication date;Links
+Voorbeeld;Jan;;Jan Voorbeeld;M;01-02-55;Gent;BE;;;;TERR;P;2016/05/30;30-05-16;
+;;;"Example ""Trading""; Holding";;;;;;;;;E;2023/1214 (OJ L159);15-06-23;http://example.com/regulation
+too;short;row
+Testova;Anna;;;F;31-12-01;;;;;;RUS;P;2022/328 (OJ L49);01-03-22;
